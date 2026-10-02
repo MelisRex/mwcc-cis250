@@ -1,0 +1,25 @@
+QUESTIONS
+
+1. Why does the test runner use fgets() to read the test plan?
+A. fgets() is used in order to check each line individually, allowing for commands to fail and the rest to be executed and so that the buffer does not become overloaded by feeding the entire text file in at once.
+
+2. Why must each command be parsed into an argument array before calling execvp()?
+A. Each command is seperated into individual arguments because execvp() wants an array of strings as an input ending with NULL so the program knows when to terminate and execute the next command.
+
+3. What values can fork() return, and what does each value mean?
+A. fork() can return either a negative value indicating that the child process was not created, 0 indicating the process is already running, or a positive value indicating that the process is running as a parent.
+
+4. What happens to the child process when execvp() succeeds?
+A. When execvp() succeeds the child process is replaced with whatever argument has now been called.
+
+5. Why must the parent call wait() before launching the next test?
+A. The parent must call wait() so that the child proccess can finish.
+
+6. How does the test runner determine whether a test passed or failed?
+A. The runner determins if a test passed or failed by checking the exit status of the child process, returning pass if the process exits normally and fail if it does not.
+
+7. What should happen when a test program cannot be executed? Explain why the runner should continue or stop.
+A. Since each command is executed seperately, when one fails or wont execute, the child process returns a nonzero status and will terminante before moving on to the next argument.
+
+8. In a real-life test engineering scenario, what problems could arise if the parent launched all tests without waiting for them to finish?
+A. Running tests at the same time as each other and not waiting for each to finish before executing the next could lead to unreliable results from the tests possibly interfering with one another by realloccating system memory that one process was using or trying to access / write a file that another process is trying to access at the same time.

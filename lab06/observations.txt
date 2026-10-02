@@ -1,0 +1,16 @@
+OBSERVATIONS
+
+Experimenet 1:
+5/5 tests passed successfully and in order 
+
+Experiment 2:
+Adding a blank line and comment "# Test Comment" to tests.txt, running it again after saving changes results in 5/5 successful tests all in the correct order because the runner skips lines beggining in "#" or whitespace
+
+Experiment 3:
+Adding "invalid_test_program" to tests.txt, running this results in 5/6 successfull tests with the failed test failing due to the target file being missing, the runner succesfully moves on when the test fails
+
+Experiment 4:
+Reordering date and pwd in test.txt, changing the order of the commands and running them restults in no changes except the order in which the first two commands are executetd
+
+Experiment 5:
+Renaming tests.txt to text.txt results in the program throwing the error "unable to open tests.txt" successfully
